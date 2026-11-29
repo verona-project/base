@@ -3,6 +3,6 @@
   (root base.bounded-tests)
   (module-path ".")
   (module-path "../src")
-  (module-path "../../testing/src")
+  (library testing (link static))
   (target native)
   (optimize 0))
