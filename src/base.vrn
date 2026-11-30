@@ -94,6 +94,20 @@
 (macro is-null (value)
   (list '%is-null-primitive-pointer value))
 
+;; Pointer place operations have explicit expanded-core spellings. Keep the
+;; familiar surface names in Base so expansion preserves the place operand.
+(macro & (place)
+  (list '%pointer-address place))
+
+(macro address-of (place)
+  (list '%pointer-address place))
+
+(macro deref (pointer)
+  (list '%pointer-dereference pointer))
+
+(macro dereference (pointer)
+  (list '%pointer-dereference pointer))
+
 (macro and-then (first &rest rest)
   (short-boolean-expansion 'false (cons first rest)))
 
